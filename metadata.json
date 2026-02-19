@@ -1,0 +1,9 @@
+
+{
+  "name": "Az7 AI",
+  "description": "An all-in-one productivity suite featuring a password generator, QR code creator, AI text summarizer, and AI image enhancement tools with custom secure authentication.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

@@ -1,0 +1,47 @@
+
+==================================================
+PANDUAN KUSTOMISASI & SETUP 7EVEN AI
+==================================================
+
+1. SETUP SUPABASE (DATABASE USER)
+----------------------------------
+Agar Login & Register bekerja, jalankan SQL ini di SQL Editor Supabase kamu:
+
+-- Tabel untuk menyimpan profil tambahan user
+create table public.profiles (
+  id uuid references auth.users not null primary key,
+  username text unique,
+  email text unique,
+  created_at timestamp with time zone default now()
+);
+
+-- Kebijakan Keamanan (RLS)
+alter table public.profiles enable row level security;
+create policy "Public profiles are viewable by everyone." on public.profiles for select using (true);
+create policy "Users can insert their own profile." on public.profiles for insert with check (auth.uid() = id);
+create policy "Users can update own profile." on public.profiles for update using (auth.uid() = id);
+
+-- Hubungkan API:
+Buka Project Settings > API. Salin URL dan Anon Key ke file `lib/supabase.ts` (atau gunakan file .env).
+
+2. OFFLINE SHIELD (DETEKSI INTERNET)
+-------------------------------------
+Aplikasi sekarang memiliki fitur deteksi koneksi. Jika internet terputus:
+- User akan melihat overlay "Sinyal Terputus" di semua halaman AI.
+- Python Studio TETAP BISA DIGUNAKAN (Offline Mode), karena kode dieksekusi di browser user (Pyodide).
+
+3. GANTI QRIS PAYMENT
+---------------------
+Lokasi File: components/PaymentModal.tsx
+Cari Baris: <img src="https://via.placeholder.com/300x400?text=GANTI+DENGAN+QRIS+ANDA" ... />
+Ganti bagian `src` dengan URL foto QRIS kamu.
+
+4. GANTI LOGO "7"
+------------------
+Logo dibuat dengan CSS agar ringan. Untuk ganti dengan gambar:
+Navbar.tsx: Cari div "7", ganti dengan <img src="logo.png" className="h-8" />
+Login.tsx: Cari div "7", ganti dengan <img src="logo.png" className="w-16 mx-auto mb-6" />
+
+==================================================
+Dibuat dengan ❤️ oleh 7even AI Engine
+==================================================
