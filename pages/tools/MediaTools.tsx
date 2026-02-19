@@ -67,8 +67,8 @@ const MediaTools: React.FC = () => {
       const response = await fetch(endpoint, {
         method: 'GET',
         headers: {
-          'X-RapidAPI-Key': 750a3b1e1bmshb670e6ef0ae8318p1a06cejsn4e2d6e6c5eb9',
-          'X-RapidAPI-Host': host
+          'X-RapidAPI-Key': '750a3b1e1bmshb670e6ef0ae8318p1a06cejsn4e2d6e6c5eb9',
+          'X-RapidAPI-Host': "http://youtube-media-downloader.p.rapidapi.com/"
         }
       });
 
